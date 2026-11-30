@@ -1,0 +1,27 @@
+ 19  kubectl get nodes
+   20  kubectl
+   21  kubectl  cluster-info
+   22  kubectl get pods
+   23  kubectl get nodes
+   24  kubectl describe  node   master
+   25  kubectl get nodes
+   26  kubectl api-versions
+   27  kubectl api-versions | wc -l
+   28  kubectl api-resources  | wc -l
+   29  kubectl api-resources
+   30  kubectl
+   31  kubectl  version
+   32  kubectl  get namespace
+   33  kubectl get  pods
+   34  kubectl get  pods   --namespace kube-system
+   35  kubectl get  pods
+   36  kubectl get ns
+   37  kubectl create namespace mayank
+   38  kubectl get ns
+   39  kubectl get pods
+   40  kubectl get pods  -n mayank
+   41  kubectl config get-context
+   42  kubectl config get-contexts
+   43  kubectl config set-context   kubernetes-admin@kubernetes    --namespace mayank
+   44  kubectl config get-contexts
+   45  kubectl get  pods
