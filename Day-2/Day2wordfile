@@ -170,3 +170,81 @@ spec:
   type: NodePort
 status:
   loadBalancer: {}
+
+
+
+
+Daemonsets  and Service DNS 
+
+
+ 165  vim daemonset.ym;
+  166  kubectl create -f daemonset.ym
+  167  kubectl get nodes
+  168  kubectl get pods -o wide
+  169  kubectl delete pod fluentd-elasticsearch-p8cjb
+  170  kubectl get pods -o wide
+  171  kubectl delete all --all --force
+  172  kubectl run frontend   --image nginx
+  173  kubectl run backend   --image nginx
+  174  kubectl get pods
+  175  kubectl get pods -o wide
+  176  kubectl exec -it frontend -- curl  192.168.166.166
+  177  kubectl expose pod backend --port 80
+  178  kubectl get svc
+  179  kubectl exec -it frontend -- curl  backend
+  180  kubectl exec -it backend -- curl  frontend
+  181  kubectl expose pod frontend --port 80
+  182  kubectl exec -it backend -- curl  frontend
+  183  kubectl get pods -A
+  184  kubectl exec -it backend -- curl  frontend.mayank
+  185  kubectl exec -it backend -- curl  frontend.mayank.svc
+  186  kubectl exec -it backend -- curl  frontend.mayank.svc.cluster.local
+  187  kubectl exec -it frontend -- cat /etc/resolv.conf
+
+root@master:~# cat daemonset.ym
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: fluentd-elasticsearch
+  namespace: mayank
+  labels:
+    k8s-app: fluentd-logging
+spec:
+  selector:
+    matchLabels:
+      name: fluentd-elasticsearch
+  template:
+    metadata:
+      labels:
+        name: fluentd-elasticsearch
+    spec:
+      tolerations:
+      # these tolerations are to have the daemonset runnable on control plane nodes
+      # remove them if your control plane nodes should not run pods
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
+      - key: node-role.kubernetes.io/master
+        operator: Exists
+        effect: NoSchedule
+      containers:
+      - name: fluentd-elasticsearch
+        image: quay.io/fluentd_elasticsearch/fluentd:v5.0.1
+        resources:
+          limits:
+            memory: 200Mi
+          requests:
+            cpu: 100m
+            memory: 200Mi
+        volumeMounts:
+        - name: varlog
+          mountPath: /var/log
+      # it may be desirable to set a high priority class to ensure that a DaemonSet Pod
+      # preempts running Pods
+      # priorityClassName: important
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: varlog
+        hostPath:
+          path: /var/log
+
