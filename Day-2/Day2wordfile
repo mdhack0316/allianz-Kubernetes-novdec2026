@@ -1,0 +1,88 @@
+Pods  Deployment 
+
+
+ 54  kubectl get nodes
+   55  kubectl get pods
+   56  kubectl get pods -A
+   57  kubectl get ns
+   58  kubectl get all -A
+   59  kubectl get all
+   60  kubectl run  test1  --image nginx
+   61  kubectl get pods
+   62  kubectl get pods -o wide
+   63  curl 192.168.104.1
+   64  kubectl get pods
+   65  kubectl exec -it test1  -- curl localhost
+   66  kubectl get pods -o wide
+   67  kubectl describe pod test1
+   68  kubectl get all
+   69  kubectl delete pod test1
+   70  kubectl get all
+   71  kubectl create deployment webapp --image nginx
+   72  kubectl get pods
+   73  kubectl get deployment
+   74  kubectl get rs
+   75  kubectl get pods
+   76  kubectl get all
+   77  kubectl describe deployment webapp
+   78  kubectl describe deployment rs
+   79  kubectl describe rs
+   80  kubectl describe pod  webapp-c89577dd5-zqsww
+   81  kubectl get all
+   82  kubectl delete pod webapp-c89577dd5-zqsww
+   83  kubectl get all
+   84  kubectl delete rs webapp-c89577dd5
+   85  kubectl get all
+   86  kubectl delete deployment webapp
+   87  kubectl get all
+   88  vim pod.yaml
+   89  kubectl api-resources
+   90  vim pod.yaml
+   91  cat pod.yaml
+   92  kubectl create -f pod.yaml
+   93  kubectl get all
+   94  kubectl delete -f pod.yaml
+   95  kubectl get all
+   96  kubectl create deployment webapp --image nginx  --dry-run
+   97  kubectl get all
+   98  kubectl create deployment webapp --image nginx  --dry-run   -o yaml
+   99  kubectl create deployment webapp --image nginx  --dry-run   -o yaml  > dep.yaml
+  100  vim dep.yaml
+  101  kubectl run  test1  --image nginx   --dry-run -o yaml
+  102  kubectl create -f dep.yaml
+  103  kubectl get all
+
+root@master:~# cat pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+spec:
+  containers:
+  - name: mayank
+    image: nginx
+
+
+root@master:~# cat dep.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: webapp
+  name: webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webapp
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        resources: {}
+status: {}
