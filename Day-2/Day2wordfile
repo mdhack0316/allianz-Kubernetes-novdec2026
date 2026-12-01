@@ -86,3 +86,87 @@ spec:
         name: nginx
         resources: {}
 status: {}
+
+
+
+Kubernetes Services 
+
+
+  111  kubectl create deployment mayank --image nginx
+  112  kubectl get pods -o wide
+  113  curl 192.168.135.25
+  114  kubectl delete pod mayank-5b7bcf875f-bx5hs
+  115  kubectl get pods -o wide
+  116  curl 192.168.135.25
+  117  curl 192.168.135.26
+  118  kubectl get deployment
+  119  kubectl get all --show-labels
+  120  kubectl expose deployment mayank --port 80
+  121  kubectl get service
+  122  curl 10.101.145.100
+  123  kubectl describe svc mayank
+  124  kubectl get pods --show-labels
+  125  kubectl get pods -o wide
+  126  curl 10.101.145.100
+  127  kubectl delete pod mayank-5b7bcf875f-lwqfm
+  128  kubectl get pods -o wide
+  129  curl 10.101.145.100
+  130  kubectl describe svc mayank
+  131  kubectl create service clusterip   --tcp 80
+  132  kubectl create service clusterip   --tcp 80  webapp
+  133  kubectl delete svc webapp
+  134  kubectl create service clusterip   --tcp 80  webapp   --dry-run -o yaml
+  135  kubectl create service clusterip   --tcp 80  webapp   --dry-run -o yaml  > service.yaml
+  136  vim service.yaml
+  137  kubectl create -f service.yaml
+  138  kubectl describe svc webapp
+  139  cat service.yaml
+  140  kubectl get pods --show-labels
+  141  kubectl edit service webapp
+  142  kubectl describe svc webapp
+  143  vim service.yaml
+  144  curl  10.99.229.3
+  145  kubectl expose deployment mayank --port 80 --type NodePort
+  146  kubectl expose deployment mayank --port 80 --type NodePort  --name test1
+  147  kubectl get service
+  148  curl ifconfig.me
+  149  kubectl create service nodeport    --tcp 80  webapp1   --dry-run -o yaml  > service1.yaml
+  150  cat service1.yaml
+  151  history
+
+root@master:~# cat service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: webapp
+  name: webapp
+spec:
+  ports:
+  - name: "80"
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: webapp
+  type: ClusterIP
+status:
+  loadBalancer: {}
+root@master:~# cat service1.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: webapp1
+  name: webapp1
+spec:
+  ports:
+  - name: "80"
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: webapp1
+  type: NodePort
+status:
+  loadBalancer: {}
