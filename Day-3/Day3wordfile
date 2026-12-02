@@ -1,0 +1,126 @@
+Managing  resources 
+
+
+ 193  kubectl top pod
+  194  kubectl top nodes
+  195  kubectl get nodes
+  196  kubectl top  pod
+  197  kubectl top  node
+  198  vim ms.yml
+  199  kubectl create -f ms.yml
+  200  kubectl top pod
+  201  kubectl top  node
+  202  kubectl create deployment webapp --image nginx  --dry-run -o yaml > dep-res.yml
+  203  vim dep-res.yml
+  204  kubectl create -f dep-res.yml
+  205  kubectl describe pod
+  206  vim  limitrange.yml
+  207  kubectl create deployment test1   --image nginx
+  208  kubectl describe pod
+  209  kubectl get all
+  210  kubectl describe pod test1-5dd7fc9999-phttq
+  211  kubectl get limits
+  212  ls
+  213  kubectl create  -f limitrange.yml
+  214  kubectl delete all --all --force
+  215  kubectl describe limits
+  216  kubectl create deployment test1   --image nginx
+  217  kubectl describe opd
+  218  kubectl describe pod
+  219  vim dep-res.yml
+  220  kubectl create -f dep-res.yml
+  221  kubectl get all
+  222  kubectl descrieb rs webapp-7c5847b6dd
+  223  kubectl describe  rs webapp-7c5847b6dd
+  224  kubectl delete all --all --force
+  225  kubectl delete -f limitrange.yml
+  226  kubectl create deployment test1   --image nginx  --replicas 20
+  227  kubectl get ll
+  228  kubectl get all
+  229  kubectl scale deployment test1  --replicas 1
+  230  kubectl get all
+  231  kubectl scale deployment test1  --replicas 30
+  232  kubectl get all
+  233  kubectl scale deployment test1  --replicas 1
+  234  kubectl get service
+  235  kubectl create quota  mayank --hard=pods=5,services=2
+  236  kubectl describe quota mayank
+  237  kubectl scale deployment test1  --replicas 10
+  238  kubectl get pods
+  239  kubectl get all
+  240  kubectl describe quota mayank
+  241  kubectl describe rs test1-5dd7fc9999
+  242  kubectl  expose deployment test1   --port 80
+  243  kubectl get svc
+  244  kubectl  expose deployment test1   --port 80   -name test11
+  245  kubectl  expose deployment test1   --port 80   --name test11
+  246  kubectl get svc
+  247  kubectl describe quota mayank
+  248  kubectl  expose deployment test1   --port 80   --name test111
+  249  kubectl delete all --all --force
+  250  kubectl delete quota mayank
+  251  history
+
+root@master:~# cat dep-res.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: webapp
+  name: webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webapp
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        resources:
+          requests:
+            cpu: 10m
+            memory: 10Mi
+          limits:
+            cpu: 100m
+            memory: 1500Mi
+
+
+
+
+root@master:~# cat limitrange.yml
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: cpu-resource-constraint
+spec:
+  limits:
+  - max: # max and min define the limit range
+      cpu: "1"
+      memory: 1Gi
+    min:
+      cpu: 100m
+      memory: 100Mi
+    default:          # Default limit injected if a container omits 'limits'
+      cpu: "500m"
+      memory: "512Mi"
+    defaultRequest:   # Default request injected if a container omits 'requests'
+      cpu: "250m"
+      memory: "256Mi"
+
+    type: Container
+
+  - max: # max and min define the limit range
+      cpu: "1"
+      memory: 1Gi
+    min:
+      cpu: 100m
+      memory: 100Mi
+    type: Pod
+
+
