@@ -124,3 +124,98 @@ spec:
     type: Pod
 
 
+
+
+Autoscaling 
+
+
+ 262  kubectl create deployment mayank --image nginx
+  263  kubectl get al
+  264  kubectl get all
+  265  kubectl scale deployment mayank --replicas 20
+  266  kubectl get all
+  267  kubectl scale deployment mayank --replicas 1
+  268  kubectl get all
+  269  vim hpa.yml
+  270  kubectl create -f hpa.yml
+  271  kubectl autoscale  deployment php-apache  --cpu 50%  --max 10 --min 1
+  272  kubectl get hpa
+  273  kubectl get pods
+  274  watch kubectl get pods
+  275  kubectl describe pod php-apache-6f9b6b7987-5h55f
+  276  kubectl top node
+  277  kubectl get pods
+  278  cat hpa.yml
+  279  kubectl get pods
+  280  kubectl get pods -o wide
+  281  kubectl get hpa
+  282  git clone https://github.com/kubernetes/autoscaler.git
+  283  cd autoscaler/vertical-pod-autoscaler/
+  284  ls
+  285  ./hack/vpa-up.sh
+  286  kubectl get vpa
+  287  cd
+  288  kubectl delete all --all --force
+  289  kubectl create deployment mayank --image nginx
+  290  vim vpa.yaml
+  291  kubectl get all
+  292  kubectl describe [pd
+  293  kubectl describe pod
+  294  kubectl create -f vpa.yaml
+  295  kubectl get vpa
+  296  kubectl describe vpa
+  297  kubectl get pods
+  298  kubectl describe vpa
+  299  kubectl get pods
+  300  kubectl describe pod
+  301  kubectl get vpa
+  302  kubectl describe vpa
+  303  kubectl describe pod
+  304  kubectl describe vpa
+  305  history
+
+root@master:~# cat hpa.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-apache
+spec:
+  selector:
+    matchLabels:
+      run: php-apache
+  template:
+    metadata:
+      labels:
+        run: php-apache
+    spec:
+      containers:
+      - name: php-apache
+        image: registry.k8s.io/hpa-example
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            cpu: 500m
+          requests:
+            cpu: 20m
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: php-apache
+  labels:
+    run: php-apache
+spec:
+  ports:
+  - port: 80
+  selector:
+    run: php-apache
+
+
+
+
+kubectl run -i --tty load-generator --rm --image=busybox:1.28 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://php-apache; done"
+
+
+
+
