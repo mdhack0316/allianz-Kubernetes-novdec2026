@@ -218,4 +218,123 @@ kubectl run -i --tty load-generator --rm --image=busybox:1.28 --restart=Never --
 
 
 
+Config map & Secrets
+
+
+ 310  kubectl run  mydb --image mysql
+  311  kubectl get all
+  312  watch kubectl get all
+  313  kubectl  logs mydb
+  314  kubectl  run  mydb1 --image  mysql  --env  MYSQL_ROOT_PASSWORD=redhat
+  315  kubectl logs -f mydb1
+  316  kubectl get all
+  317  kubectl logs -f mydb1
+  318  kubectl get pods
+  319  kubectl describe pod mydb1
+  320  kubectl exec -it mydb1 -- env
+  321  kubectl exec -it mydb1 -- mysql -u root -predhat
+  322  kubectl exec -it mydb1 -- mysql -u root -predhatdfsfsf
+  323  kubectl exec -it mydb1 -- mysql -u root -predhat
+  324  kubectl  run  mydb2 --image  mysql  --env  MYSQL_ROOT_PASSWORD=redhat   --env MYSQL_DATABASE=allianz      --env MYSQL_USER=mayank   --env MYSQL_PASSWORD=QWERTY  --dry-run -o yaml
+  325  kubectl  run  mydb2 --image  mysql  --env  MYSQL_ROOT_PASSWORD=redhat   --env MYSQL_DATABASE=allianz      --env MYSQL_USER=mayank   --env MYSQL_PASSWORD=QWERTY  --dry-run -o yaml  > mydb.yaml
+  326  vim mydb.yaml
+  327  vim  myfile1
+  328  kubectl create configmap mayank --from-env-file myfile1
+  329  kubectl describe cm mayank
+  330  kubectl create secret generic  mayank --from-env-file myfile1
+  331  kubectl describe secret mayank
+  332  kubectl get  secret mayank  -o yaml
+  333  cat myfile1
+  334  kubectl get  secret mayank  -o yaml
+  335  echo   YWxsaWFueg==   | base64 -d
+  336  cp mydb.yaml cmmydb.yaml
+  337  vim cmmydb.yaml
+  338  cp cmmydb.yaml secretmydb.yml
+  339  vim secretmydb.yml
+  340  kubectl create -f cmmydb.yaml  -f secretmydb.yml
+  341  kubectl get pods
+  342  kubectl describe pod cmmydb
+  343  kubectl exec -it cmmydb   -- env
+  344  kubectl exec -it cmmydb   -- mysql -u mayank -ptest@1234
+  345  history
+
+root@master:~# cat mydb.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mydb2
+  name: mydb2
+spec:
+  containers:
+  - env:
+    - name: MYSQL_ROOT_PASSWORD
+      value: redhat
+    - name: MYSQL_DATABASE
+      value: allianz
+    - name: MYSQL_USER
+      value: mayank
+    - name: MYSQL_PASSWORD
+      value: qwerty
+    image: mysql
+    name: mydb2
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+root@master:~# cat cmmydb.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mydb2
+  name: cmmydb
+spec:
+  containers:
+  - envFrom:
+    - configMapRef:
+        name: mayank
+    image: mysql
+    name: mydb2
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+
+
+root@master:~# cat secretmydb.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: mydb2
+  name: secretmydb
+spec:
+  containers:
+  - envFrom:
+    - secretRef:
+        name: mayank
+    image: mysql
+    name: mydb2
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+
+
+root@master:~# cat myfile1
+MYSQL_ROOT_PASSWORD=qwerty
+MYSQL_DATABASE=allianz
+MYSQL_USER=mayank
+MYSQL_PASSWORD=test@1234
+
 
