@@ -1,0 +1,57 @@
+Network Policy
+
+
+ 357  kubectl get all
+  358  kubectl create ns test \
+  359  kubectl create ns test
+  360  kubectl create ns cassandra
+  361  kubectl get ns
+  362  kubectl run frontend --image nginx -n test
+  363  kubectl run backend --image nginx -n test
+  364  kubectl run cassandra --image nginx -n cassandra
+  365  kubectl  -n test expose pod frontend --port 80
+  366  kubectl  -n test expose pod backend --port 80
+  367  kubectl  -n cassandra expose pod cassandra --port 80
+  368  kubectl -n test  exec -it  frontend -- curl backend
+  369  kubectl -n test  exec -it  backendl -- curl frontend
+  370  kubectl -n test  exec -it  backend -- curl frontend
+  371  kubectl -n test  exec -it  backend -- curl cassandra
+  372  kubectl -n test  exec -it  backend -- curl cassandra.cassandra
+  373  kubectl -n casasndra   exec -it  cassandra -- curl backend.test
+  374  kubectl -n cassandra   exec -it  cassandra -- curl backend.test
+  375  ls
+  376  git clone https://github.com/mdhack0316/kubernetes
+  377  cd kubernetes/
+  378  ls
+  379  cd main/network-policy/
+  380  ll
+  381  vim 1-default-deny.yml
+  382  kubectl create -f 1-default-deny.yml
+  383  kubectl get netpol
+  384  cat 1-default-deny.yml
+  385  kubectl get netpol  -n test
+  386  kubectl describe  netpol  default-deny  -n test
+  387  kubectl -n test  exec -it  frontend -- curl backend
+  388  kubectl -n test  exec -it  backend -- curl frontend
+  389  kubectl get pods --show-labels -n test
+  390  vim 2-frontend_egress.yml
+  391  kubectl create -f 2-frontend_egress.yml
+  392  kubectl -n test  exec -it  frontend -- curl backend
+  393  vim 3-backend_ingress.yml
+  394  kubectl create -f 3-backend_ingress.yml
+  395  kubectl -n test  exec -it  frontend -- curl backend
+  396  cat 4-default-deny-cassandra.yml
+  397  kubectl create -f 4-default-deny-cassandra.yml
+  398  vim 5-backend_ingress_cassandra.yml
+  399  kubectl create -f 5-backend_ingress_cassandra.yml
+  400  kubectl -n test  exec -it  backend -- curl cassandra.cassandra
+  401  cat 6-cassandra_ingress.yml
+  402  kubectl create -f 6-cassandra_ingress.yml
+  403  kubectl -n test  exec -it  backend -- curl cassandra.cassandra
+  404  kubectl get ns --show-labels
+  405  kubectl label ns  test   ns=test
+  406  kubectl label ns  cassandra    ns=cassandra
+  407  kubectl -n test  exec -it  backend -- curl cassandra.cassandra
+  408  history
+
+
