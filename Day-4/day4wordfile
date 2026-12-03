@@ -55,3 +55,129 @@ Network Policy
   408  history
 
 
+
+
+
+
+
+Scheduling 
+
+ 410  kubectl get all
+  411  kubectl run  pod1  --image nginx --dry-run -o yaml  > nnpod.yaml
+  412  vim nnpod.yaml
+  413  kubectl get nodes
+  414  kubectl creae -f nnpod.yaml
+  415  kubectl create -f  nnpod.yaml
+  416  kubectl get pods -o wide
+  417  kubectl delete -f  nnpod.yaml
+  418  kubectl create -f  nnpod.yaml
+  419  kubectl get pods -o wide
+  420  cat nnpod.yaml
+  421  kubectl get nodes
+  422  kubectl label node node1  ram=low
+  423  kubectl label node node  ram=low
+  424  kubectl label node node2  ram=low
+  425  kubectl label node node3  ram=high
+  426  kubectl label node node4  ram=high
+  427  kubectl get nodes  --show-labels
+  428  cp nnpod.yaml nspod.yaml
+  429  vim nspod.yaml
+  430  kubectl delete -f nspod.yaml
+  431  kubectl create  -f nspod.yaml
+  432  kubectl get pods -o wide
+  433  kubectl create deployment mayank --image nginx --replicas 20
+  434  kubectl get pods -o wide
+  435  kubectl delete -f nnpod.yaml
+  436  kubectl get pods -o wide
+  437  kubectl scale deployment mayank --replicas 1
+  438  kubectl get pods -o wide
+  439  kubectl describe node | grep -i taint
+  440  kubectl taint node node2   mayank=test:NoSchedule
+  441  kubectl describe node | grep -i taint
+  442  kubectl scale deployment mayank --replicas 20
+  443  kubectl get pods -o wide
+  444  kubectl scale deployment mayank --replicas 1
+  445  kubectl taint node node2   mayank=test:NoSchedule-
+  446  kubectl describe node | grep -i taint
+  447  kubectl scale deployment mayank --replicas 20
+  448  kubectl get pods -o wide
+  449  kubectl taint node node2   mayank=test:NoExecute
+  450  kubectl get pods -o wide
+  451  kubectl describe node | grep -i taint
+  452  kubectl get nodes
+  453  kubectl get pods
+  454  kubectl get pods -o wide
+  455  kubectl taint node node2   mayank=test:NoExecute-
+  456  kubectl scale deployment mayank --replicas
+  457  kubectl scale deployment mayank --replicas 1
+  458  kubectl scale deployment mayank --replicas 20
+  459  kubectl get pods -o wide
+  460  kubectl describe node | grep -i taint
+  461  kubectl taint node node2   mayank=test:NoSchedule
+  462  cp nspod.yaml   tolepod.yaml
+  463  vim tolepod.yaml
+  464  kubectl delete -f tolepod.yaml
+  465  kubectl create -f tolepod.yaml
+  466  kubectl get pods -o wide
+  467  ca tolepod.yaml
+  468  cat tolepod.yaml
+  469  history
+
+
+
+
+root@master:~# cat nnpod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: pod1
+  name: pod1
+spec:
+  nodeName: node2
+  containers:
+  - image: nginx
+    name: pod1
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+root@master:~# cat nspod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: pod1
+  name: pod1
+spec:
+  nodeSelector:
+    ram: high
+  containers:
+  - image: nginx
+    name: pod1
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+
+
+
+root@master:~# cat tolepod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: pod1
+  name: pod1
+spec:
+  containers:
+  - image: nginx
+    name: pod1
+  tolerations:
+  - key: mayank
+    value: test
+    operator: Equal
+    effect: NoSchedule
