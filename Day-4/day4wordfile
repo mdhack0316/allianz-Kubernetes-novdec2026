@@ -181,3 +181,67 @@ spec:
     value: test
     operator: Equal
     effect: NoSchedule
+
+
+
+Jobs, cronjobs, health checks 
+
+
+ 474  cd kubernetes/
+  475  ls
+  476  cd main/
+  477  ls
+  478  vim job.yaml
+  479  kubectl create -f job.yaml
+  480  kubectl get pods
+  481  kubectl logs helloworld-5cjdf
+  482  kubectl get jobs
+  483  vim job.yaml
+  484  kubectl delete all --all --force
+  485  kubectl create -f job.yaml
+  486  kubectl get job
+  487  kubectl get pods
+  488  watch kubectl get pods
+  489  kubectl get pods
+  490  kubectl get job
+  491  cd ../cronjob/
+  492  ls
+  493  vim cj.yml
+  494  kubectl delete all --all --force
+  495  kubectl create -f cj.yml
+  496  vim cj.yml
+  497  kubectl create -f cj.yml
+  498  kubectl get cronjob,pods
+  499  watch kubectl get pods
+  500  kubectl delete -f cj.yml
+  501  kubectl get pods
+  502  cd
+  503  history
+  504  cd kubernetes/ma
+  505  cd kubernetes/main/
+  506  ls
+  507  dc health/
+  508  ls
+  509  cd health/
+  510  ls
+  511  vim testjenkins.yml
+  512  kubectl create  -f testjenkins.yml ; kubectl expose pod jenkins  --port 8080 --type NodePort ;   curl ifconfig.me  ;  kubectl get pods ; kubectl get serivce
+  513  kubectl get service
+  514  kubectl get pods
+  515  kubectl delete -f testjenkins.yml
+  516  kubectl create -f testjenkins.yml
+  517  kubectl get pods
+  518  kubectl delete -f testjenkins.yml
+  519  vim jenkins.yml
+  520  kubectl create -f jenkins.yml
+  521  kubectl get pods
+  522  watch kubectl get pods
+  523  kubectl describe pod
+  524  kubectl get nodes
+  525  kubectl explain pod.spec.
+  526  cat jenkins.yml
+  527  kubectl explain pod.spec.containers
+  528  kubectl explain pod.spec.containers.startupprobe
+  529  kubectl explain pod.spec.containers.startupProbe
+  530  history
+
