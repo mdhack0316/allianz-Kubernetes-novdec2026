@@ -98,3 +98,77 @@ spec:
         volumeMounts:
         - name: mystorage
           mountPath: /usr/local/apache2/htdocs/
+
+
+
+
+Ingress  controller
+
+
+http://34.216.148.43:31199/
+
+
+ 399  kubectl get nodes
+  400  kubectl get all
+  401  kubectl create deployment test1   --image nginx
+  402  kubectl expose deployment test1  --port 80 --type NodePort
+  403  kubectl create deployment test2   --image httpd
+  404  kubectl expose deployment test2  --port 80 --type NodePort
+  405  kubectl get svc
+  406  curl ifconfig.me
+  407  kubectl get ns
+  408  ls
+  409  cd kubernetes/main/
+  410  ls
+  411  cd in
+  412  ls
+  413  cd ingress/
+  414  ls
+  415  vim ingress-controller.yml
+  416  kubectl create -f ingress-controller.yml
+  417  kubectl get all -n ingress-nginx
+  418  kubectl get svc
+  419  ls
+  420  cat step1.yml
+  421  cat testpod.yml
+  422  vim step1.yml
+  423  kubectl create -f step1.yml
+  424  kcat ingress-controller.yml
+  425  ls
+  426  cat step1.yml
+  427  kubectl get svc
+  428  kubectl describe ingress
+  429  kubectl get all -n ingress-nginx
+  430  kubectl edit svc test1
+  431  kubectl edit svc test2
+  432  vim step1.yml
+  433  kubectl apply -f step1.yml
+  434  kubectl describe ingress
+
+root@master:~/kubernetes/main/ingress# cat step1.yml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: secure-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx # newer Nginx-Ingress versions NEED THIS
+  rules:
+  - http:
+      paths:
+      - path: /test1
+        pathType: Prefix
+        backend:
+          service:
+            name:  test1
+            port:
+              number: 80
+
+      - path: /mayank
+        pathType: Prefix
+        backend:
+          service:
+            name: test2
+            port:
+              number: 80
