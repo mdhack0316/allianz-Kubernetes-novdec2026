@@ -1,0 +1,100 @@
+ 361  kubectl create deployment mayank --image httpd
+  362  kubectl expose deployment mayank --port 80 --type NodePort
+  363  kubectl get svc
+  364  curl ifconfig.me
+  365  kubectl get pods
+  366  kubectl exec -it mayank-6f4d94b799-fl8k9  -- bash
+  367  vim index.html
+  368  kubectl get  pods
+  369  kubectl cp index.html  mayank-6f4d94b799-fl8k9:/usr/local/apache2/htdocs/
+  370  cat index.html
+  371  kubectl delete pod mayank-6f4d94b799-fl8k9
+  372  kubectl get pods
+  373  vim pv.yaml
+  374  cat pv.yaml
+  375  vim pvc.yaml
+  376  cat pv.yaml  pvc.yaml
+  377  kubectl create -f pv.yaml  -f pvc.yaml
+  378  kubectl get pv,pvc
+  379  cp dep.yaml   dep-storage.yml
+  380  vim dep-storage.yml
+  381  kubectl create -f dep-storage.yml
+  382  kubectl get all
+  383  kubectl expose deployment webapp --port 80 --type NodePort
+  384  kubectl get svc
+  385  cat dep-storage.yml
+  386  kubectl get pods
+  387  kubectl cp index.html webapp-5d48f559fd-ns9mv:/usr/local/apache2/htdocs/
+  388  kubectl delete pod webapp-5d48f559fd-ns9mv
+  389  kubectl delete pod webapp-5d48f559fd-ns9mvods
+  390  kubectl get pods
+  391  kubectl exec -it webapp-5d48f559fd-gwrxq  -- cat /usr/local/apache2/htdocs/index.html
+  392  cat pv.yaml
+  393  vim pv.yaml
+  394  history
+
+
+
+    root@master:~# cat pv.yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mypv
+  labels:
+    type: local
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /code
+    type: DirectoryOrCreate
+
+
+
+      # nfs:
+      #   path:
+      #   server:
+
+root@master:~# cat pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mypvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+
+root@master:~# cat dep-storage.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: webapp
+  name: webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webapp
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      nodeName: node2
+      volumes:
+      - name: mystorage
+        persistentVolumeClaim:
+          claimName: mypvc
+      containers:
+      - image: httpd
+        name: nginx
+        volumeMounts:
+        - name: mystorage
+          mountPath: /usr/local/apache2/htdocs/
