@@ -95,3 +95,26 @@ Helm CHARTS
 
 
 
+ 652  helm search repo prometheus
+  653  helm repo add mayank  https://prometheus-community.github.io/helm-charts
+  654  helm repo update
+  655  helm search repo  kube-prometheus-stack
+  656  helm pull  mayank/kube-prometheus-stack  --untar
+  657  cd kube-prometheus-stack/
+  658  ls
+  659  cd templates/
+  660  ls
+  661  tree | grep -i yaml
+  662  tree | grep -i yaml | wc -l
+  663  cd
+  664  helm install mayankmonitoring  ./kube-prometheus-stack/
+  665  kubectl get all
+  666  kubectl edit svc  mayankmonitoring-grafana
+  667  kubectl get all
+  668  curl ifconfig.me
+  669  kubectl get secrets
+  670  kubectl get secret  mayankmonitoring-grafana  -o yaml
+  671  echo  cFBxM09HSlNtdmxhbkpjVmtUZElIdXk1UGcyVmY0U3cwV0VHd3Nabw==  | base64 -d
+  672  history
+
+
