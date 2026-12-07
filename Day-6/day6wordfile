@@ -1,0 +1,97 @@
+Helm CHARTS
+
+
+
+
+ 558  helm
+  559  curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+  560  chmod 700 get_helm.sh
+  561  ./get_helm.sh
+  562  helm
+  563  helm list
+  564  helm repo list
+  565  helm search repo  nginx
+  566  helm search hub  nginx
+  567  helm search hub  nginx | wc -l
+  568  helm search hub  nginx
+  569  helm search hub  nginx | grep -i bitnami
+  570  helm repo add   mayankrepo https://charts.bitnami.com/bitnami
+  571  helm repo update
+  572  helm search repo  nginx
+  573  helm install    mywebapp  mayankrepo/nginx
+  574  kubectl get all
+  575  kubectl get ecret,cm
+  576  kubectl get secret,cm
+  577  curl ifconfig.me
+  578  helm list
+  579  helm uninstall mywebapp
+  580* helm list
+  581  kubectl get all
+  582  helm install    mywebapp  mayankrepo/nginx   --version 25.2.20
+  583  helm list
+  584  helm upgrade     mywebapp
+  585  helm upgrade     mywebapp     mayankrepo/nginx
+  586  helm list
+  587  kubectl get svc
+  588  helm rollback  mywebapp     1
+  589  helm list
+  590  helm history mywebapp
+  591  helm uninstall mywebapp
+  592  ls
+  593  mkdir helm
+  594  cd helm/
+  595  ls
+  596  helm  pull  mayankrepo/nginx
+  597  ls
+  598  rm -f nginx-25.2.21.tgz
+  599  helm  pull  mayankrepo/nginx  --untar
+  600  ls
+  601  cd nginx/
+  602  ls
+  603  cat Chart.yaml
+  604  ls
+  605  ls charts/l
+  606  ls charts/
+  607  ls charts/common/
+  608  ls charts/common/templates/
+  609  ls templates/
+  610  tree
+  611  apt install tree 0y
+  612  apt install tree -i
+  613  apt install tree -y
+  614  tree | grep -i yaml  | wc  -l
+  615  tree | grep -i yaml
+  616  cd ..
+  617  ls
+  618  helm install myapp  ./nginx/
+  619  kubectl get al
+  620  kubectl get all
+  621  helm uninstall myapp
+  622  helm list
+  623  ls
+  624  helm create mayank
+  625  ls
+  626  cd mayank/
+  627  ls
+  628  cd charts/
+  629  ls
+  630  cd ../templates/
+  631  ls
+  632  rm -rf *
+  633  ls
+  634  cp /root/dep.yaml  .
+  635  vim dep.yaml
+  636  cd ..
+  637  ls
+  638  cd .
+  639  ls
+  640  cd ..
+  641  ls
+  642  helm install webapp  ./mayank
+  643  kubectl get all
+  644  cd
+
+
+
+
+
