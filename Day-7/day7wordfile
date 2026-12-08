@@ -129,3 +129,35 @@ ISTIO –
   887  history
 
 
+
+
+
+Argocd
+
+
+
+
+
+
+  896  kubectl create namespace argocd
+  897  kubectl apply -n argocd   -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+  898  kubectl get all -n argocd
+  899  kubectl  -n argocd  edit   svc argocd-server
+  900  kubectl get all -n argocd
+  901  kubectl get  secrets -n argocd
+  902  kubectl get secret  argocd-initial-admin-secret    -o yaml
+  903  kubectl get secret  argocd-initial-admin-secret    -o yaml   -n argocd
+  904  echo  REdKRHRab3llV2wtMURRRg==   | base64 -d
+  905  kubectl get all
+  906  kubectl get cm -n argocd
+  907  kubectl  -n argocd   edit cm  argocd-cm
+  908  kubectl get all
+  909  kubectl get cm -n argocd
+  910  kubectl get all
+  911  kubectl get cm -n argocd-cm
+  912  kubectl get cm -n argocd
+  913  kubectl  -n argocd  get cm  argocd-cm
+  914  kubectl  -n argocd  get cm  argocd-cm   -o yaml
+  915  kubectl -n argocd get deployment
+  916  kubectl rollout restart deployment  argocd-server  -n argocd
+
