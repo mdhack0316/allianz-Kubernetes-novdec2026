@@ -1,1 +1,131 @@
 git clone  https://github.com/mdhack0316/rsvpapp
+
+
+ISTIO –
+
+
+
+ 766  istioctl install --set profile=demo
+  767  kubectl get ns
+  768  kubectl get all -n istio-system
+  769  kubectl run  pod1   --image nginx
+  770  kubectl get pods
+  771  kubectl delete all --all --force
+  772  kubectl  label ns mayank  istio-injection=enabled
+  773  kubectl get ns --show-labels
+  774  kubectl run pod1  --image nginx
+  775  kubectl get pods
+  776  kubectl describe pod pod1
+  777  git clone https://github.com/istio/istio
+  778  cd istio
+  779  ls
+  780  cd samples/
+  781  ls
+  782  cd bok
+  783  ls
+  784  cd bookinfo/
+  785  ls
+  786  cd platform/
+  787  l
+  788  cd kube/
+  789  ls
+  790  vim bookinfo.yaml
+  791  kubectl create -f bookinfo.yaml
+  792  kubectl get all
+  793  kubectl get limits
+  794  kubectl get quotas
+  795  kubectl get nodes
+  796  kubectl describe pod
+  797  kubectl get all
+  798  kubectl delete -f bookinfo.yaml
+  799  kubectl delete all --all --force
+  800  ls
+  801  kubectl get alll
+  802  kubectl get all
+  803  kubectl delete -f bookinfo.yaml
+  804  kubectl create -f bookinfo.yaml
+  805  kubectl get al
+  806  kubectl get all
+  807  kubectl top node
+  808  kubectl get ns
+  809  kubectl get nodes
+  810  kubectl describe node node1
+  811  kubectl get pods -A
+  812  helm list -A
+  813  helm uninstall bharathmonitoring -n bharath
+  814  helm uninstall jincy-monitoring -n jincy
+  815  helm uninstall mayankmonitoring -n subhashree
+  816  helm uninstall rb-monitoring -n rajendra
+  817  helm uninstall salinimonitoring -n salini
+  818  kubectl get nodes
+  819  kubectl get pods
+  820  kubectl get pods -o wide
+  821  vim bookinfo.yaml
+  822  kubectl delete  -f bookinfo.yaml
+  823  kubectl get pods -o wide
+  824  kubectl get nodes
+  825  kubectl delete  all --all --force
+  826  kubectl get nodes
+  827  kubectl get all
+  828  kubectl create -f bookinfo.yaml
+  829  kubectl get al
+  830  kubectl get all
+  831  kubectl edit svc productpage
+  832  kubectl get all
+  833  ls
+  834  cd ..
+  835  ls
+  836  cd  ../networking/
+  837  ls
+  838  vim virtual-service-all-v1.yaml
+  839  vim destination-rule-all.yaml
+  840  vim virtual-service-all-v1.yaml
+  841  vim virtual-service-reviews-90-10.yaml
+  842  vim destination-rule-reviews.yaml
+  843  kubectl create -f destination-rule-
+  844  kubectl create -f destination-rule-reviews.yaml
+  845  cat virtual-service-reviews-90-10.yaml
+  846  kubectl create -f virtual-service-reviews-90-10.yaml
+  847  cat destination-rule-reviews.yaml
+  848  ls
+  849  cat virtual-service-reviews-50-v3.yaml
+  850  kubectl create -f   virtual-service-reviews-50-v3.yaml
+  851  kubectl delete -f    virtual-service-reviews-50-v3.yaml
+  852  kubectl create -f   virtual-service-reviews-50-v3.yaml
+  853  cat virtual-service-reviews-50-v3.yaml l
+  854  cd  ..
+  855  ls
+  856  cd src/
+  857  ls
+  858  cd details/
+  859  ls
+  860  cd ../..
+  861  ls
+  862  cd gateway-api/
+  863  cd ..
+  864  ls
+  865  cd ..
+  866  ls
+  867  cd addons/
+  868  ls
+  869  kubectl apply -f .
+  870  kubectl get all
+  871  kubectl get all -n istio-system
+  872  kubectl  -n istio-system  edit svc kiali
+  873  kubectl get all -n istio-system
+  874  kubectl get all
+  875  ls
+  876  cd ..
+  877  ls
+  878  cd bookinfo/
+  879  ls
+  880  cd networking/
+  881  ls
+  882  kubectl delete -f virtual-service-reviews-80-20.yaml
+  883  kubectl create -f virtual-service-reviews-80-20.yaml
+  884  cat virtual-service-reviews-80-20.yaml
+  885  kubectl delete all --all --force
+  886  cd
+  887  history
+
+
