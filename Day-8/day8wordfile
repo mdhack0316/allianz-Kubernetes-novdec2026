@@ -1,0 +1,39 @@
+    1  sudo apt update
+    2  sudo apt install fontconfig openjdk-21-jre
+    3  java -version
+    4  vim jsh
+    5  bash js
+    6  bash jsh
+    7  vi /etc/sudoers
+    8  apt install docker.io -y
+    9  cat  /var/lib/jenkins/secrets/initialAdminPassword
+   10  systemctl status docker
+   11  usermod -aG  jenkins docker
+   12  usermod -aG  docker jenkins
+   13  cat /etc/group
+   14  history
+   15  docker images
+   16  systemctl restart jenkins
+   17  ls -l /var/run/docker.sock
+   18  docker images
+   19  docker login -u mdhack -p @MDhack0316
+   20  kubectl
+   21  cd /var/lib/jenkins/
+   22  ls
+   23  mkdir .kube
+   24  vim .kube/config
+   25  mkdir /root/.kube
+   26  cp /var/lib/jenkins/.kube/config  /root/.kube/
+   27  ls
+   28  chmod +x  kubectl
+   29  cp kubectl  /usr/bin/
+   30  kubectl get nodes
+
+
+
+
+
+http://44.247.13.168:8080/   
+
+mayank
+mayank
