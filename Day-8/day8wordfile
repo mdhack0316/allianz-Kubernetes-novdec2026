@@ -37,3 +37,31 @@ http://44.247.13.168:8080/
 
 mayank
 mayank
+
+
+
+
+
+
+https://github.com/mdhack0316/jenkins-allianz/tree/main/.github/workflows
+
+
+ 945  kubectl get mayank
+  946  kubectl create -f crd.yml
+  947  vim crd.yml
+  948  kubectl create -f crd.yml
+  949  vim crd.yml
+  950  kubectl create -f crd.yml
+  951  vim crd.yml
+  952  kubectl create -f crd.yml
+  953  vim crd.yml
+  954  kubectl create -f crd.yml
+  955  kubectl get crd
+  956  kubectl get mayank
+  957  kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.21.3/cert-manager.yaml
+  958  kubectl get all -n cert-manager
+  959  kubectl get cert-manager
+  960  kubectl get certificate
+
+
+
